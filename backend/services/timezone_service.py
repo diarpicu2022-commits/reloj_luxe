@@ -54,7 +54,8 @@ class TimezoneService:
                     "date": now.strftime("%d/%m"),
                     "timezone_abbr": now.strftime("%Z"),
                 })
-            except Exception:
+            except Exception as e:
+                print(f"[WORLD-CLOCK] Error con {city_info['city']}: {e}")
                 continue
 
         return result

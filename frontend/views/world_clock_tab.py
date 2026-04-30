@@ -107,6 +107,6 @@ class WorldClockTab(ctk.CTkFrame):
                             text=data.get("display_time", "--:--")))
                         self.after(0, lambda l=date_lbl, data=d: l.configure(
                             text=data.get("date", "—")))
-            except Exception:
-                pass
+            except Exception as e:
+                print(f"[WORLD-CLOCK] Error: {e}")
         threading.Thread(target=_fetch, daemon=True).start()
